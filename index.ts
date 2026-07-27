@@ -9,12 +9,7 @@ dotenv.config();
 
 // Importing Routes ----------------------------------------------------------------------------------------------
 
-import userRouter from "./routes/user.routes.ts";
-import eqRouter from "./routes/eq.routes.ts";
-import noteRouter from "./routes/note.routes.ts";
-
-import { getHighEQUsers } from "./controllers/getHighEQUsers.ts";
-import { createOrGetChat } from "./controllers/chat.controller.ts";
+import router from "./routes/index.routes.ts";
 
 // Initializing Server -------------------------------------------------------------------------------------------
 
@@ -70,18 +65,7 @@ app.get("/api/v1", (req: Request, res: Response) => {
 
 // Routes -----------------------------------------------------------------------------------------
 
-// Auth Routes
-app.use("/api/v1/user", userRouter);
-// EQ Routes
-app.use("/api/v1/eq", eqRouter);
-// Note Routes
-app.use("/api/v1/note", noteRouter);
-
-//EQ high level route
-app.get("/api/users/high-eq", getHighEQUsers);
-
-// EQ Routes
-app.post("/api/abc/chat", createOrGetChat);
+app.use("/api/v1", router);
 
 // Listening on PORT -------------------------------------------------------------------------------------------
 

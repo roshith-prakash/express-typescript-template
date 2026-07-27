@@ -54,14 +54,11 @@ PORT=4000
 
 ### Development Workflow
 
-Use the following during development:
+Run the TypeScript compiler in watch mode and the server concurrently with a single command:
 
 ```bash
-npm run devCompiler   # Compiles TypeScript in watch mode
-npm run dev           # Runs the compiled server using nodemon
+npm run dev
 ```
-
-> 💡 Run `devCompiler` and `dev` in **two separate terminals** for a full development experience.
 
 ### Build the Project
 
