@@ -2,8 +2,9 @@
   "compilerOptions": {
 
     /* Language and Environment */
-    "target": "es2017",
-    "lib": ["ES2021"],
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "types": ["node"],
     "module": "NodeNext",
     "moduleResolution": "nodenext",
     "allowImportingTsExtensions": true,
@@ -26,7 +27,7 @@
     "preserveConstEnums": true,
 
     /* Interop Constraints */
-    "isolatedModules": true, /* Ensure each file can be safely transpiled */
+    "isolatedModules": true /* Ensure each file can be safely transpiled */
   },
   "include": ["**/*.ts"], /* Include all TypeScript files in the src folder */
   "exclude": ["node_modules", "dist", "**/*.test.ts"] /* Exclude test files and output folder */

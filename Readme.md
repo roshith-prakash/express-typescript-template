@@ -9,10 +9,12 @@ A clean and modular Express.js server boilerplate built with TypeScript. Designe
 - 🛠 **TypeScript** for type safety and better DX.
 - 🔐 **Helmet** for securing HTTP headers.
 - 🌐 **CORS** with a customizable whitelist.
+- 🚦 **Rate Limiting** via `express-rate-limit`.
 - ⚙️ **Middleware** structure for scalability.
 - 📁 **Modular File Organization**.
 - 🧩 **Environment Config** with `dotenv`.
 - 📦 **Scripted Dev & Build Workflows**.
+- 📤 **Optional Uploads Setup** (`npm run setup:uploads`) to install and configure `multer` + `cloudinary`.
 
 ---
 
@@ -20,7 +22,7 @@ A clean and modular Express.js server boilerplate built with TypeScript. Designe
 
 Ensure you have the following installed:
 
-- [Node.js](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) (v22 or higher)
 - [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
 
 ---
@@ -81,7 +83,7 @@ npm run server
 ## 📁 Project Structure
 
 ```
-src/
+./
 │
 ├── constants/     # Constant values
 ├── controllers/   # Route handler logic
@@ -90,6 +92,7 @@ src/
 ├── routes/        # API route definitions
 ├── types/         # Custom TypeScript types and interfaces
 ├── utils/         # Utility functions (e.g., validators, formatters)
+├── scripts/       # Setup scripts (e.g., optional multer + cloudinary setup)
 │
 ├── index.ts       # Main server entry point
 ```
@@ -99,10 +102,11 @@ src/
 ## 🔧 Middleware Stack
 
 - **Helmet** – Adds security-enhancing HTTP headers
-- **CORS** – Restricts requests to whitelisted domains
+- **CORS** – Restricts browser requests to whitelisted domains
   ```ts
   const whitelist = ["http://localhost:3000"];
   ```
+- **Rate Limiter** – Limits each IP to 50 requests per minute (`draft-8` standard headers)
 - **Body Parsing** –
   - `express.json()` for JSON payloads
   - `express.urlencoded({ extended: true })` for form submissions
@@ -113,7 +117,7 @@ src/
 
 ### Default Route
 
-- **Endpoint**: `/`
+- **Endpoint**: `/api/v1`
 - **Method**: `GET`
 - **Response**:
   ```
@@ -145,10 +149,18 @@ src/
 ```json
 "scripts": {
   "build": "npx tsc",
-  "devCompiler": "npx tsc --watch",
-  "dev": "nodemon dist/index.js",
-  "server": "node dist/index.js"
+  "dev": "concurrently \"npx tsc --watch\" \"nodemon dist/index.js\"",
+  "server": "node dist/index.js",
+  "setup:uploads": "node scripts/setup-uploads.mjs"
 }
+```
+
+### Optional: Add File Uploads (`multer` + `cloudinary`)
+
+To install `cloudinary`, `multer`, and `@types/multer`, generate `utils/cloudinary.ts` and `utils/multer.ts`, re-export them from `utils/index.ts`, and add Cloudinary placeholders to `.env`:
+
+```bash
+npm run setup:uploads
 ```
 
 ---
